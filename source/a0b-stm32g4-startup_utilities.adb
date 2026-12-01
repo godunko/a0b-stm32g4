@@ -4,6 +4,8 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+pragma Ada_2022;
+
 with A0B.STM32G4.Peripherals.FLASH;
 with A0B.STM32G4.Peripherals.PWR;
 with A0B.STM32G4.Peripherals.RCC;
@@ -16,6 +18,20 @@ package body A0B.STM32G4.Startup_Utilities is
 
    procedure Generic_Configure_System_Clocks is
    begin
+      --  0. Enable clock of the PWR peripheral.
+
+      declare
+         Aux : A0B.STM32G4.Peripherals.RCC.RCC_APB1ENR1_Register
+           with Unreferenced;
+
+      begin
+         A0B.STM32G4.Peripherals.RCC.RCC_APB1ENR1 :=
+           (@ with delta PWREN => True);
+
+         Aux := A0B.STM32G4.Peripherals.RCC.RCC_APB1ENR1;
+         --  Ensure the write to the register is completed.
+      end;
+
       --  1. Program the VOS bits to “01” in the PWR_CR1 register.
       --
       --  2. Wait until the VOSF flag is cleared in the PWR_SR2 register.
