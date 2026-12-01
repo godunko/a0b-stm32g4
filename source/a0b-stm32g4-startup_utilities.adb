@@ -139,7 +139,7 @@ package body A0B.STM32G4.Startup_Utilities is
       declare
          use type A0B.STM32G4.Peripherals.RCC.RCC_CFGR_SW_Field;
 
-         Aux : A0B.STM32G4.Peripherals.RCC.RCC_CFGR_Regiter :=
+         Aux : A0B.STM32G4.Peripherals.RCC.RCC_CFGR_Register :=
            A0B.STM32G4.Peripherals.RCC.RCC_CFGR;
 
       begin

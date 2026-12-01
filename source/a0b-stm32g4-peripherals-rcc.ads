@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2025, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2025-2026, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -412,7 +412,7 @@ is
       Reserved_110,
       Reserved_111) with Size => 4;
 
-   type RCC_CFGR_Regiter is record
+   type RCC_CFGR_Register is record
       SW             : RCC_CFGR_SW_Field;
       SWS            : RCC_CFGR_SW_Field;
       HPRE           : RCC_CFGR_HPRE_Field;
@@ -423,7 +423,7 @@ is
       MCOPRE         : RCC_CFGR_MCOPRE_Field;
    end record with Size => 32;
 
-   for RCC_CFGR_Regiter use record
+   for RCC_CFGR_Register use record
       SW             at 0 range 0 .. 1;
       SWS            at 0 range 2 .. 3;
       HPRE           at 0 range 4 .. 7;
@@ -524,7 +524,7 @@ is
    RCC_CR       : RCC_CR_Register
      with Import, Volatile,
           Address => To_Address (RCC_Base_Address + RCC_CR_Offset);
-   RCC_CFGR     : RCC_CFGR_Regiter
+   RCC_CFGR     : RCC_CFGR_Register
      with Import, Volatile,
           Address => To_Address (RCC_Base_Address + RCC_CFGR_Offset);
    RCC_PLLCFGR  : RCC_PLLCFGR_Register
