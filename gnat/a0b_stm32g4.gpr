@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2025, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2025-2026, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -9,17 +9,6 @@ with "../config/a0b_stm32g4_config";
 with "a0b_common";
 
 library project A0B_STM32G4 is
-
-   for Target use "arm-eabi";
-
-   case A0B_Common.Runtime_Ada is
-      when "" =>
-         --  Force `light-cortex-m4` runtime when not specified.
-         for Runtime ("Ada") use "light-cortex-m4";
-
-      when others =>
-         null;
-   end case;
 
    for Library_Name use "a0b_stm32g4";
    for Library_Dir use "../.libs/" & A0B_Common.Library_Dir_Suffix;
